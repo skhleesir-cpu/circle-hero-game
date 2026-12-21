@@ -1,0 +1,1599 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:," />
+<title>老師專頁 · 滅鬼之刀（圓的認識及圓周的計算）學生紀錄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e3e0f5; --bg-2:#c9c2ec;
+    --card:#ffffff; --card-2:#efecfb;
+    --ink:#241a4d; --ink-soft:#5d5490; --line:#c6bde6;
+    --accent:#c81e3a; --accent-dark:#9e1230;
+    --teal:#5b3ea8; --teal-dark:#452c86;
+    --gold:#e8a91c; --red:#c81e3a; --green:#1e8a4c;
+    --row-alt:rgba(91,62,168,.06);
+    --shadow:0 10px 28px rgba(36,26,77,.18);
+    --c5a:#1e8a4c; --c5b:#c81e3a; --c5c:#2563eb; --c5d:#9333ea;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d0a24; --bg-2:#171138;
+      --card:#1e1845; --card-2:#282058;
+      --ink:#f6f1ff; --ink-soft:#b9aede; --line:#453a7d;
+      --teal:#8b6fe8; --teal-dark:#c4aefc;
+      --red:#ff8aa0; --green:#5fd68f;
+      --row-alt:rgba(139,111,232,.09);
+      --shadow:0 12px 30px rgba(0,0,0,.5);
+      --c5a:#5fd68f; --c5b:#ff7a92; --c5c:#6ea8ff; --c5d:#c99aff;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(255,211,77,.35), transparent 60%),
+      radial-gradient(760px 520px at -180px 30%, rgba(139,111,232,.32), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg-2));
+    min-height:100dvh;
+  }
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .hidden{display:none!important}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 16px calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  header h1{margin:0;font-size:clamp(24px,4.5vw,34px);font-weight:900;letter-spacing:.02em}
+  header p{margin:6px 0 0;color:var(--ink-soft);font-weight:700;font-size:15px}
+  .lang-row{display:flex;align-items:center;gap:10px;padding-top:4px}
+  .lang-row .lang-label{font-size:13.5px;font-weight:900;color:var(--ink-soft);letter-spacing:.04em}
+  .lang-seg{display:inline-flex;background:var(--card);border:2px solid var(--line);border-radius:999px;
+    padding:3px;gap:3px;box-shadow:0 3px 0 rgba(36,26,77,.14)}
+  .lang-seg button{border:0;background:transparent;color:var(--ink-soft);font-weight:900;font-size:14.5px;
+    padding:7px 16px;border-radius:999px;min-height:38px}
+  .lang-seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px;margin-top:18px}
+  /* ---------- password gate ---------- */
+  .gate{max-width:420px;margin:40px auto 0;text-align:center}
+  .gate h2{margin:0 0 8px;font-size:22px;font-weight:900}
+  .gate p{margin:0 0 18px;color:var(--ink-soft);font-weight:700;line-height:1.6}
+  .gate input{
+    width:100%;font-size:22px;font-weight:900;letter-spacing:.35em;text-align:center;
+    padding:14px 10px;border:2px solid var(--line);border-radius:14px;
+    background:var(--card-2);color:var(--ink);
+  }
+  .gate .err{min-height:22px;margin:10px 0 0;color:var(--red);font-weight:900;font-size:14.5px}
+  .btn{
+    border:none;border-radius:14px;padding:13px 20px;font-size:16px;font-weight:900;
+    background:var(--teal);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18);
+  }
+  .btn:active{transform:translateY(2px);box-shadow:none}
+  .btn-accent{background:var(--accent)}
+  .btn-ghost{background:var(--card-2);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+  .gate .btn{width:100%;margin-top:14px;font-size:18px}
+  /* ---------- toolbar & stats ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+  .toolbar .field{display:flex;flex-direction:column;gap:5px}
+  .toolbar label{font-size:13px;font-weight:900;color:var(--ink-soft)}
+  .toolbar select,.toolbar input[type="search"]{
+    font-family:inherit;font-size:15.5px;font-weight:700;color:var(--ink);
+    padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card-2);
+  }
+  .toolbar .spacer{flex:1}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.stats.has-roster .stat:last-child{grid-column:span 2}}
+  .stat{background:var(--card-2);border:2px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+  .stat .v{font-size:clamp(19px,3.4vw,26px);font-weight:900;color:var(--teal-dark)}
+  .stat .l{font-size:13px;font-weight:900;color:var(--ink-soft);margin-top:2px}
+  /* ---------- class quick filter ---------- */
+  .class-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+  .class-filter-label{font-size:13px;font-weight:900;color:var(--ink-soft)}
+  .class-filter button{
+    border:2px solid var(--line);background:var(--card-2);color:var(--ink-soft);
+    border-radius:999px;padding:9px 16px;font-size:15.5px;font-weight:900;
+  }
+  .class-filter button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .class-filter .cf-count{font-size:13px;font-weight:800;opacity:.85;margin-left:4px}
+  /* ---------- class sizes & full-class roster ---------- */
+  .class-sizes{margin-top:16px;background:var(--card-2);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+  .cs-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  .cs-head strong{font-size:15.5px;font-weight:900}
+  .cs-head span{font-size:13.5px;font-weight:700;color:var(--ink-soft);line-height:1.6}
+  .cs-fields{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .cs-field{display:flex;align-items:center;gap:7px;font-weight:900;font-size:15px}
+  .cs-field input{
+    width:72px;font-family:inherit;font-size:16px;font-weight:900;text-align:center;
+    padding:9px 6px;border:2px solid var(--line);border-radius:12px;
+    background:var(--card);color:var(--ink);
+  }
+  .cs-field .unit{font-size:13.5px;color:var(--ink-soft)}
+  .cs-sync{margin:10px 0 0;font-size:13.5px;font-weight:800;color:var(--ink-soft);line-height:1.6}
+  .cs-sync:empty{display:none}
+  .cs-sync.bad{color:var(--red)}
+  .roster-box{margin-top:14px;border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card-2)}
+  .roster-box p{margin:0;font-weight:800;line-height:1.7;font-size:15px}
+  .roster-box .played-n{color:var(--green);font-weight:900}
+  .roster-box .notplayed-n{color:var(--red);font-weight:900}
+  .unplayed-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .unplayed-chips span{
+    border:1.5px solid var(--red);color:var(--red);border-radius:999px;
+    padding:2px 11px;font-size:13.5px;font-weight:900;background:var(--card);
+  }
+  .tag.played{background:rgba(30,138,76,.16);color:var(--green)}
+  .tag.notplayed{background:rgba(200,30,58,.13);color:var(--red)}
+  tr.notplayed-row td{color:var(--ink-soft)}
+  .status{margin:14px 2px 0;font-weight:800;color:var(--ink-soft);line-height:1.6;font-size:14.5px}
+  .status.bad{color:var(--red)}
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:8px;margin-top:18px}
+  .card > .tabs:first-child{margin-top:0}
+  .tabs button{
+    border:2px solid var(--line);background:var(--card-2);color:var(--ink-soft);
+    border-radius:999px;padding:9px 20px;font-size:15.5px;font-weight:900;
+  }
+  .tabs button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+  th,td{padding:10px 10px;text-align:left;border-bottom:1.5px solid var(--line);white-space:nowrap}
+  th{font-size:13.5px;color:var(--ink-soft);font-weight:900}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr:nth-child(even){background:var(--row-alt)}
+  td.code{font-weight:900}
+  td.code button{
+    border:none;background:none;padding:0;font:inherit;font-weight:900;
+    color:var(--teal-dark);text-decoration:underline;text-underline-offset:3px;
+  }
+  .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900}
+  .tag.win{background:rgba(30,138,76,.16);color:var(--green)}
+  .tag.lose{background:rgba(200,30,58,.13);color:var(--red)}
+  .empty{padding:34px 10px;text-align:center;color:var(--ink-soft);font-weight:800;line-height:1.8}
+  @media(max-width:760px){
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tbody tr{
+      border:2px solid var(--line);border-radius:16px;padding:8px 14px;margin-top:12px;
+      background:var(--card-2)!important;
+    }
+    td{
+      display:flex;justify-content:space-between;align-items:center;gap:16px;
+      padding:7px 0;border-bottom:1px dashed var(--line);white-space:normal;text-align:right;
+    }
+    td:last-child{border-bottom:none}
+    td::before{content:attr(data-label);font-size:13px;font-weight:900;color:var(--ink-soft);text-align:left}
+    td.num{text-align:right}
+  }
+  /* ---------- class progress tracker ---------- */
+  .cls-5A{--cc:var(--c5a)} .cls-5B{--cc:var(--c5b)}
+  .cls-5C{--cc:var(--c5c)} .cls-5D{--cc:var(--c5d)}
+  .tracker-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between}
+  .tracker-head h2{margin:0;font-size:21px;font-weight:900}
+  .tracker-head p{margin:5px 0 0;color:var(--ink-soft);font-weight:700;font-size:14.5px;line-height:1.6}
+  .range-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .range-row .range-label{font-size:13.5px;font-weight:900;color:var(--ink-soft)}
+  .range-seg{display:inline-flex;background:var(--card-2);border:2px solid var(--line);
+    border-radius:999px;padding:3px;gap:3px;flex-wrap:wrap}
+  .range-seg button{border:0;background:transparent;color:var(--ink-soft);font-weight:900;
+    font-size:14px;padding:7px 14px;border-radius:999px;min-height:38px}
+  .range-seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+  .tracker-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tracker-legend button{
+    display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);
+    background:var(--card-2);color:var(--ink);border-radius:999px;
+    padding:7px 15px;font-size:15px;font-weight:900;
+  }
+  .tracker-legend button[aria-pressed="false"]{opacity:.42}
+  .tracker-legend .dot{width:13px;height:13px;border-radius:50%;background:var(--cc);flex:none}
+  .tracker-callout{
+    margin-top:14px;border:2px solid var(--line);border-radius:16px;
+    background:var(--card-2);padding:13px 16px;font-weight:800;line-height:1.7;font-size:15px;
+  }
+  .tracker-callout .warn{color:var(--red);font-weight:900}
+  .tracker-callout .fine{color:var(--green);font-weight:900}
+  .tracker-chart{margin-top:18px}
+  .tracker-chart h3{margin:0 0 4px;font-size:16.5px;font-weight:900}
+  .tracker-chart p{margin:0;color:var(--ink-soft);font-weight:700;font-size:13.5px;line-height:1.6}
+  .tracker-chart svg{display:block;width:100%;height:auto;margin-top:6px}
+  .tracker-chart .grid{stroke:var(--line);stroke-width:1}
+  .tracker-chart .axis{stroke:var(--ink-soft);stroke-width:1.4;opacity:.55}
+  .tracker-chart text{fill:var(--ink-soft);font-size:12.5px;font-weight:700}
+  .tracker-chart polyline{fill:none;stroke:var(--cc);stroke-width:3;
+    stroke-linejoin:round;stroke-linecap:round}
+  .tracker-chart circle{fill:var(--cc);stroke:var(--card);stroke-width:1.6}
+  .tag.lag{background:rgba(200,30,58,.13);color:var(--red)}
+  .tag.ok{background:rgba(30,138,76,.16);color:var(--green)}
+  .tracker-table tbody tr.tracker-lag td{background:rgba(200,30,58,.07)}
+  .tracker-note{margin:14px 2px 0;color:var(--ink-soft);font-weight:700;
+    font-size:13.5px;line-height:1.8}
+  @media(max-width:760px){
+    .tracker-table tbody tr.tracker-lag{background:rgba(200,30,58,.1)!important}
+  }
+  footer{margin-top:20px;color:var(--ink-soft);font-size:13.5px;font-weight:700;line-height:1.8}
+  footer a{color:var(--teal-dark);font-weight:900}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 data-i18n="pageTitle">老師專頁</h1>
+      <p data-i18n="pageSub">滅鬼之刀 — Infinity Town 篇 · 圓的認識及圓周的計算 · 學生遊玩紀錄</p>
+    </div>
+    <div class="lang-row">
+      <span class="lang-label" id="lang-label">語言 Language</span>
+      <div class="lang-seg" role="group" aria-labelledby="lang-label">
+        <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Teacher sign-in: the account email is fixed in the script below,
+       so the teacher only types the password. This is a real Firebase
+       Authentication sign-in; Firestore rules allow reading sessions
+       only for that account. -->
+  <section class="card gate" id="gate">
+    <h2 data-i18n="gateTitle">請輸入老師密碼</h2>
+    <p data-i18n="gateText">輸入密碼後，便可查看每位學生的遊玩次數、分數與總時數，並匯出 Excel 檔案。</p>
+    <form id="gate-form">
+      <input id="gate-pw" type="password" autocomplete="current-password"
+             aria-label="老師密碼" placeholder="••••••••" data-i18n-attr="aria-label:gatePwAria">
+      <p class="err" id="gate-err" role="alert"></p>
+      <button class="btn" id="gate-btn" type="submit" data-i18n="gateBtn">進入老師專頁</button>
+    </form>
+  </section>
+
+  <main id="main" class="hidden">
+    <section class="card">
+      <div class="toolbar">
+        <div class="field">
+          <label for="filter-class" data-i18n="filterClass">班別</label>
+          <select id="filter-class"><option value="" data-i18n="allClasses">全部班別</option><option value="5A" data-i18n="class5A">5A 班</option><option value="5B" data-i18n="class5B">5B 班</option><option value="5C" data-i18n="class5C">5C 班</option><option value="5D" data-i18n="class5D">5D 班</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-code" data-i18n="filterCode">搜尋編號</label>
+          <input id="filter-code" type="search" placeholder="例如 5A12" data-i18n-attr="placeholder:filterCodePh" autocomplete="off"
+                 autocapitalize="characters" maxlength="4">
+        </div>
+        <div class="field">
+          <label for="sort-by" data-i18n="sortLabel">學生總覽排序</label>
+          <select id="sort-by">
+            <option value="code" data-i18n="sortCode">按編號</option>
+            <option value="score" data-i18n="sortScore">按最高分（高至低）</option>
+            <option value="count" data-i18n="sortCount">按遊玩次數（多至少）</option>
+            <option value="time" data-i18n="sortTime">按總時數（多至少）</option>
+            <option value="last" data-i18n="sortLast">按最近遊玩（新至舊）</option>
+          </select>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" id="btn-refresh" type="button" data-i18n="refreshBtn">重新整理</button>
+        <button class="btn btn-ghost" id="btn-logout" type="button" data-i18n="logoutBtn">登出</button>
+        <button class="btn" id="btn-export-overview" type="button" data-i18n="exportOverview">匯出學生總覽（Excel）</button>
+        <button class="btn btn-accent" id="btn-export-sessions" type="button" data-i18n="exportSessions">匯出逐次紀錄（Excel）</button>
+      </div>
+
+      <div class="class-filter" role="group" aria-label="按班別篩選" data-i18n-attr="aria-label:classFilterAria">
+        <span class="class-filter-label" data-i18n="classFilterLabel">只看某一班</span>
+        <button type="button" data-class="" aria-pressed="true"><span data-i18n="allClasses">全部班別</span><span class="cf-count" id="cf-count-all"></span></button>
+        <button type="button" data-class="5A" aria-pressed="false"><span data-i18n="class5A">5A 班</span><span class="cf-count" id="cf-count-5A"></span></button>
+        <button type="button" data-class="5B" aria-pressed="false"><span data-i18n="class5B">5B 班</span><span class="cf-count" id="cf-count-5B"></span></button>
+        <button type="button" data-class="5C" aria-pressed="false"><span data-i18n="class5C">5C 班</span><span class="cf-count" id="cf-count-5C"></span></button>
+        <button type="button" data-class="5D" aria-pressed="false"><span data-i18n="class5D">5D 班</span><span class="cf-count" id="cf-count-5D"></span></button>
+      </div>
+
+      <section class="class-sizes" aria-label="設定每班人數" data-i18n-attr="aria-label:classSizesAria">
+        <div class="cs-head">
+          <strong data-i18n="classSizesTitle">每班人數</strong>
+          <span data-i18n="classSizesText">各班人數不同，請分別輸入。設定後選擇該班，即可列出全班學號，查看誰已玩、誰未玩。設定儲存於 Firestore，老師登入後在任何裝置都會自動同步載入。</span>
+        </div>
+        <div class="cs-fields">
+          <label class="cs-field"><span data-i18n="class5A">5A 班</span><input class="size-input" id="size-5A" data-class="5A" type="number" inputmode="numeric" min="1" max="99" placeholder="人數" aria-label="5A 班人數" data-i18n-attr="placeholder:sizePh;aria-label:sizeAria5A"><span class="unit" data-i18n="studentsUnit">人</span></label>
+          <label class="cs-field"><span data-i18n="class5B">5B 班</span><input class="size-input" id="size-5B" data-class="5B" type="number" inputmode="numeric" min="1" max="99" placeholder="人數" aria-label="5B 班人數" data-i18n-attr="placeholder:sizePh;aria-label:sizeAria5B"><span class="unit" data-i18n="studentsUnit">人</span></label>
+          <label class="cs-field"><span data-i18n="class5C">5C 班</span><input class="size-input" id="size-5C" data-class="5C" type="number" inputmode="numeric" min="1" max="99" placeholder="人數" aria-label="5C 班人數" data-i18n-attr="placeholder:sizePh;aria-label:sizeAria5C"><span class="unit" data-i18n="studentsUnit">人</span></label>
+          <label class="cs-field"><span data-i18n="class5D">5D 班</span><input class="size-input" id="size-5D" data-class="5D" type="number" inputmode="numeric" min="1" max="99" placeholder="人數" aria-label="5D 班人數" data-i18n-attr="placeholder:sizePh;aria-label:sizeAria5D"><span class="unit" data-i18n="studentsUnit">人</span></label>
+        </div>
+        <p class="cs-sync" id="cs-sync" role="status"></p>
+      </section>
+
+      <div class="stats" id="stats">
+        <div class="stat"><div class="v" id="stat-students">—</div><div class="l" id="stat-students-label" data-i18n="statStudents">學生人數</div></div>
+        <div class="stat hidden" id="stat-notplayed-wrap"><div class="v" id="stat-notplayed">—</div><div class="l" id="stat-notplayed-label" data-i18n="statNotPlayed">未玩人數</div></div>
+        <div class="stat"><div class="v" id="stat-plays">—</div><div class="l" id="stat-plays-label" data-i18n="statPlays">遊玩總次數</div></div>
+        <div class="stat"><div class="v" id="stat-time">—</div><div class="l" id="stat-time-label" data-i18n="statTime">總遊玩時數</div></div>
+        <div class="stat"><div class="v" id="stat-wins">—</div><div class="l" id="stat-wins-label" data-i18n="statWins">通關總次數</div></div>
+      </div>
+
+      <p class="status" id="status" role="status">正在載入紀錄……</p>
+    </section>
+
+    <!-- Class progress tracker: compares 5A–5D using the same session
+         records as the roster below (finished games only), plus the
+         synced class sizes for participation rates.
+         Always shows all four classes, ignoring the class filter. -->
+    <section class="card" id="tracker" aria-label="班別進度追蹤" data-i18n-attr="aria-label:trackerAria">
+      <div class="tracker-head">
+        <div>
+          <h2 data-i18n="trackerTitle">班別進度追蹤</h2>
+          <p data-i18n="trackerSub">比較 5A 至 5D 四班的參與人數與平均分走勢，進度落後的班別會自動標示。此部分不受上方班別篩選影響。</p>
+        </div>
+        <div class="range-row">
+          <span class="range-label" id="range-label" data-i18n="rangeLabel">時段</span>
+          <div class="range-seg" role="group" aria-labelledby="range-label">
+            <button type="button" data-range="7" aria-pressed="true" data-i18n="range7">最近 7 日</button>
+            <button type="button" data-range="14" aria-pressed="false" data-i18n="range14">最近 14 日</button>
+            <button type="button" data-range="30" aria-pressed="false" data-i18n="range30">最近 30 日</button>
+            <button type="button" data-range="0" aria-pressed="false" data-i18n="rangeAll">全部</button>
+          </div>
+        </div>
+      </div>
+      <div id="tracker-body"></div>
+    </section>
+
+    <section class="card">
+      <div class="tabs" role="group" aria-label="紀錄檢視方式" data-i18n-attr="aria-label:tabsAria">
+        <button type="button" id="tab-overview" aria-pressed="true" data-i18n="tabOverview">學生總覽</button>
+        <button type="button" id="tab-sessions" aria-pressed="false" data-i18n="tabSessions">逐次紀錄</button>
+      </div>
+
+      <div id="roster-summary"></div>
+      <div id="view-overview"></div>
+      <div id="view-sessions" class="hidden"></div>
+    </section>
+
+    <footer>
+      <p data-i18n="footerNote">紀錄由學生完成一局單人遊戲時自動寫入，中途退出而未完成的一局不會記錄。匯出的檔案為 CSV 格式，可直接以 Excel 開啟，中文不會出現亂碼；匯出內容會跟隨上方的班別與編號篩選。已設定人數的班別，匯出的全班名單會同時包括已玩與未玩的學生；尚未設定人數的班別只會列出已玩的學生。</p>
+      <p><a id="back-link" href="./index.html" data-i18n="backLink">返回遊戲主頁</a></p>
+    </footer>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ================= Language （中文 / English) =================
+     Same scheme as the game page: static text via the I18N dictionary
+     (data-i18n / data-i18n-attr hooks), dynamic messages via L(zh, en).
+     CSV exports follow the chosen language too. In-memory only, so a
+     fresh load starts in Chinese. */
+  var LANG = "zh";
+  function L(zh, en){ return LANG === "en" ? en : zh; }
+  function className(cls){ return L(cls + " 班", "Class " + cls); }
+  var I18N = {
+    pageTitle: ["老師專頁", "Teacher Page"],
+    pageSub: ["滅鬼之刀 — Infinity Town 篇 · 圓的認識及圓周的計算 · 學生遊玩紀錄",
+              "Demon-Slaying Blade — Infinity Town · Circles & Circumference · Student Play Records"],
+    gateTitle: ["請輸入老師密碼", "Enter the Teacher Password"],
+    gateText: ["輸入密碼後，便可查看每位學生的遊玩次數、分數與總時數，並匯出 Excel 檔案。",
+               "Enter the password to see each student's play count, scores and total playing time, and to export Excel files."],
+    gatePwAria: ["老師密碼", "Teacher password"],
+    gateBtn: ["進入老師專頁", "Enter Teacher Page"],
+    filterClass: ["班別", "Class"],
+    allClasses: ["全部班別", "All classes"],
+    class5A: ["5A 班", "Class 5A"],
+    class5B: ["5B 班", "Class 5B"],
+    class5C: ["5C 班", "Class 5C"],
+    class5D: ["5D 班", "Class 5D"],
+    filterCode: ["搜尋編號", "Search code"],
+    filterCodePh: ["例如 5A12", "e.g. 5A12"],
+    sortLabel: ["學生總覽排序", "Sort student overview"],
+    sortCode: ["按編號", "By code"],
+    sortScore: ["按最高分（高至低）", "By best score (high to low)"],
+    sortCount: ["按遊玩次數（多至少）", "By play count (most first)"],
+    sortTime: ["按總時數（多至少）", "By total time (most first)"],
+    sortLast: ["按最近遊玩（新至舊）", "By last played (newest first)"],
+    refreshBtn: ["重新整理", "Refresh"],
+    logoutBtn: ["登出", "Log out"],
+    exportOverview: ["匯出學生總覽（Excel）", "Export Student Overview (Excel)"],
+    exportSessions: ["匯出逐次紀錄（Excel）", "Export Session Records (Excel)"],
+    classFilterAria: ["按班別篩選", "Filter by class"],
+    classFilterLabel: ["只看某一班", "Show one class"],
+    classSizesAria: ["設定每班人數", "Set class sizes"],
+    classSizesTitle: ["每班人數", "Class Sizes"],
+    classSizesText: ["各班人數不同，請分別輸入。設定後選擇該班，即可列出全班學號，查看誰已玩、誰未玩。設定儲存於 Firestore，老師登入後在任何裝置都會自動同步載入。",
+                     "Each class has a different headcount, so enter them separately. Once set, choose that class to list every student number and see who has played and who has not. The setting is stored in Firestore and syncs automatically on any device after the teacher signs in."],
+    sizePh: ["人數", "Size"],
+    sizeAria5A: ["5A 班人數", "Class 5A size"],
+    sizeAria5B: ["5B 班人數", "Class 5B size"],
+    sizeAria5C: ["5C 班人數", "Class 5C size"],
+    sizeAria5D: ["5D 班人數", "Class 5D size"],
+    studentsUnit: ["人", "students"],
+    statStudents: ["學生人數", "Students"],
+    statNotPlayed: ["未玩人數", "Not played"],
+    statPlays: ["遊玩總次數", "Total plays"],
+    statTime: ["總遊玩時數", "Total playing time"],
+    statWins: ["通關總次數", "Total clears"],
+    tabsAria: ["紀錄檢視方式", "Record view"],
+    tabOverview: ["學生總覽", "Student Overview"],
+    tabSessions: ["逐次紀錄", "Session Records"],
+    footerNote: ["紀錄由學生完成一局遊戲時自動寫入（通關，或力竭後返回主頁）；力竭後重新挑戰同一關會繼續同一局，不會重複記錄，中途退出而未完成的一局亦不會記錄。匯出的檔案為 CSV 格式，可直接以 Excel 開啟，中文不會出現亂碼；匯出內容會跟隨上方的班別與編號篩選。已設定人數的班別，匯出的全班名單會同時包括已玩與未玩的學生；尚未設定人數的班別只會列出已玩的學生。",
+                 "A record is written automatically when a student finishes a game (clears it, or falls and returns home); retrying the same stage after falling continues the same game and is not recorded twice, and games quit midway are not recorded. Exports are CSV files that open directly in Excel without garbled text, and they follow the class and code filters above. For classes with a size set, the exported roster includes both played and not-played students; classes without a size set list played students only."],
+    trackerAria: ["班別進度追蹤", "Class progress tracker"],
+    trackerTitle: ["班別進度追蹤", "Class Progress Tracker"],
+    trackerSub: ["比較 5A 至 5D 四班的參與人數與平均分走勢，進度落後的班別會自動標示。此部分不受上方班別篩選影響。",
+                 "Compare participation and average-score trends across Classes 5A to 5D; classes falling behind are flagged automatically. This section ignores the class filter above."],
+    rangeLabel: ["時段", "Period"],
+    range7: ["最近 7 日", "Last 7 days"],
+    range14: ["最近 14 日", "Last 14 days"],
+    range30: ["最近 30 日", "Last 30 days"],
+    rangeAll: ["全部", "All"],
+    backLink: ["返回遊戲主頁", "Back to the game"]
+  };
+  function applyLang(){
+    document.documentElement.lang = LANG === "en" ? "en" : "zh-Hant";
+    document.title = L("老師專頁 · 滅鬼之刀（圓的認識及圓周的計算）學生紀錄",
+                       "Teacher Page · Demon-Slaying Blade (Circles & Circumference) Student Records");
+    var i = LANG === "en" ? 1 : 0;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var t = I18N[el.getAttribute("data-i18n")];
+      if(t) el.innerHTML = t[i];
+    });
+    document.querySelectorAll("[data-i18n-attr]").forEach(function(el){
+      el.getAttribute("data-i18n-attr").split(";").forEach(function(pair){
+        var p = pair.split(":"), t = I18N[p[1]];
+        if(t) el.setAttribute(p[0], t[i]);
+      });
+    });
+    document.querySelectorAll("[data-lang]").forEach(function(b){
+      b.setAttribute("aria-pressed",
+        b.getAttribute("data-lang") === LANG ? "true" : "false");
+    });
+    buildClassFilter();   /* class dropdown options in the new language */
+    if(signedIn && loaded) render();
+    else updateClassButtons();
+  }
+  document.querySelectorAll("[data-lang]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(LANG === btn.getAttribute("data-lang")) return;
+      LANG = btn.getAttribute("data-lang");
+      applyLang();
+    });
+  });
+
+  /* The back link differs when this file is previewed from assets/. */
+  if(location.pathname.indexOf("/assets/") !== -1)
+    $("back-link").setAttribute("href", "../index.html");
+
+  /* ---------- Firebase ---------- */
+  var FB_CONFIG = {
+    apiKey: "AIzaSyDtFlxbU0qveI9HMYsUbdHMnxCko-zDYa4",
+    authDomain: "circle-hero-game.firebaseapp.com",
+    projectId: "circle-hero-game",
+    storageBucket: "circle-hero-game.firebasestorage.app",
+    messagingSenderId: "658871117287",
+    appId: "1:658871117287:web:59c4053129fe10cea8c942"
+  };
+  /* Teacher account email, fixed here so the teacher only types the
+     password. The password itself is never stored in this page. */
+  var TEACHER_EMAIL = "skh_teacher@skh.com";
+  var db = null, auth = null;
+  function fbApp(){
+    try{
+      if(typeof firebase === "undefined") return null;
+      if(!firebase.apps.length) firebase.initializeApp(FB_CONFIG);
+      return firebase.app();
+    }catch(e){ return null; }
+  }
+  function fb(){
+    if(db) return db;
+    if(!fbApp()) return null;
+    try{ db = firebase.firestore(); return db; }catch(e){ return null; }
+  }
+  function fbAuth(){
+    if(auth) return auth;
+    if(!fbApp() || !firebase.auth) return null;
+    try{ auth = firebase.auth(); return auth; }catch(e){ return null; }
+  }
+
+  /* ---------- teacher sign-in (Firebase Authentication) ----------
+     Records load only after a successful sign-in as the teacher
+     account; the Firestore rules enforce the same on the server. */
+  var signedIn = false;
+  function showGate(){
+    signedIn = false;
+    $("main").classList.add("hidden");
+    $("gate").classList.remove("hidden");
+  }
+  function showMain(){
+    signedIn = true;
+    $("gate").classList.add("hidden");
+    $("main").classList.remove("hidden");
+    loadSessions();
+    loadClassSizes();
+  }
+  var auth0 = fbAuth();
+  if(auth0){
+    auth0.onAuthStateChanged(function(user){
+      if(user && user.email === TEACHER_EMAIL) showMain();
+      else showGate();
+    });
+  }
+  $("gate-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err = $("gate-err"), btn = $("gate-btn");
+    var a = fbAuth();
+    if(!a){
+      err.textContent = L("未能連接登入服務，請檢查網絡後再試。",
+        "Could not connect to the sign-in service. Please check your connection and try again.");
+      return;
+    }
+    err.textContent = "";
+    btn.disabled = true;
+    btn.textContent = L("登入中……", "Signing in…");
+    a.signInWithEmailAndPassword(TEACHER_EMAIL, $("gate-pw").value)
+    .then(function(){
+      $("gate-pw").value = "";
+    }).catch(function(e){
+      var code = (e && e.code) || "";
+      if(code === "auth/wrong-password" || code === "auth/invalid-credential"
+         || code === "auth/user-not-found"
+         || code === "auth/invalid-login-credentials"){
+        err.textContent = L("密碼不正確，請再試一次。", "Incorrect password. Please try again.");
+      } else if(code === "auth/too-many-requests"){
+        err.textContent = L("嘗試次數過多，請稍後再試。", "Too many attempts. Please try again later.");
+      } else if(code === "auth/network-request-failed"){
+        err.textContent = L("網絡連接失敗，請檢查網絡後再試。",
+          "Network connection failed. Please check your connection and try again.");
+      } else if(code === "auth/operation-not-allowed"
+                || code === "auth/configuration-not-found"){
+        err.textContent = L("登入功能尚未啟用，請先在 Firebase 主控台啟用「電子郵件/密碼」登入。",
+          "Sign-in is not enabled yet. Please enable Email/Password sign-in in the Firebase console first.");
+      } else {
+        err.textContent = L("登入失敗，請重新整理頁面再試。",
+          "Sign-in failed. Please refresh the page and try again.");
+      }
+      $("gate-pw").select();
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = L("進入老師專頁", "Enter Teacher Page");
+    });
+  });
+  $("btn-logout").addEventListener("click", function(){
+    var a = fbAuth();
+    if(a) a.signOut();
+    showGate();
+  });
+
+  var LIMIT = 5000;
+  var sessions = [];   /* newest first */
+  var truncated = false;
+  var loaded = false;
+
+  /* ---------- per-class sizes (synced via Firestore) ----------
+     Each class has a different headcount, so the teacher enters the
+     size of 5A/5B/5C/5D separately. The setting lives in Firestore
+     (teacherSettings/classSizes), which the rules open only to the
+     signed-in teacher account, so it follows the teacher across
+     devices: loaded after sign-in, written back on every change.
+     Only the four headcounts are stored, no student data. */
+  var CLASSES = ["5A", "5B", "5C", "5D"];
+  var classSizes = {};
+  function setSizesSync(text, bad){
+    var el = $("cs-sync");
+    if(!el) return;
+    el.textContent = text;
+    el.classList.toggle("bad", !!bad);
+  }
+  function refreshAfterSizes(){
+    CLASSES.forEach(function(c){
+      var input = $("size-" + c);
+      if(document.activeElement !== input)
+        input.value = classSizes[c] || "";
+    });
+    if(signedIn && loaded) render();
+    else updateClassButtons();
+  }
+  var sizesSaveTimer = null;
+  var sizesLoading = false, sizesEditedWhileLoading = false;
+  function saveClassSizes(){
+    if(!signedIn) return;
+    setSizesSync(L("正在同步每班人數至 Firestore……", "Syncing class sizes to Firestore…"));
+    clearTimeout(sizesSaveTimer);
+    sizesSaveTimer = setTimeout(function(){
+      var d = fb();
+      if(!d || !firebase.firestore.FieldValue){
+        setSizesSync(L("未能同步每班人數，請檢查網絡後再修改一次。",
+          "Could not sync class sizes. Please check your connection and edit once more."), true);
+        return;
+      }
+      var data = { updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
+      CLASSES.forEach(function(c){ data[c] = classSizes[c] || 0; });
+      d.collection("teacherSettings").doc("classSizes").set(data)
+      .then(function(){
+        setSizesSync(L("每班人數已同步至 Firestore，老師在任何裝置登入都會自動載入。",
+          "Class sizes synced to Firestore; they load automatically on any device after sign-in."));
+      }).catch(function(){
+        setSizesSync(L("每班人數未能同步至 Firestore。請確認已在 Firebase 發佈最新規則（teacherSettings 只開放予老師帳戶讀寫），然後再修改一次或按「重新整理」。",
+          "Class sizes could not sync to Firestore. Please make sure the latest rules are published in Firebase (teacherSettings is open only to the teacher account), then edit once more or press Refresh."), true);
+      });
+    }, 600);
+  }
+  function loadClassSizes(){
+    if(!signedIn) return;
+    var d = fb();
+    if(!d){
+      setSizesSync(L("未能連接 Firestore 載入每班人數，請檢查網絡後按「重新整理」。",
+        "Could not connect to Firestore to load class sizes. Please check your connection and press Refresh."), true);
+      return;
+    }
+    sizesLoading = true;
+    sizesEditedWhileLoading = false;
+    setSizesSync(L("正在從 Firestore 載入每班人數……", "Loading class sizes from Firestore…"));
+    d.collection("teacherSettings").doc("classSizes").get()
+    .then(function(doc){
+      sizesLoading = false;
+      if(sizesEditedWhileLoading){ saveClassSizes(); return; }
+      if(doc.exists){
+        var r = doc.data() || {};
+        classSizes = {};
+        CLASSES.forEach(function(c){
+          var n = parseInt(r[c], 10);
+          if(n >= 1 && n <= 99) classSizes[c] = n;
+        });
+        setSizesSync(L("每班人數已從 Firestore 載入，各裝置同步。",
+          "Class sizes loaded from Firestore and synced across devices."));
+      } else {
+        setSizesSync(L("尚未設定每班人數。輸入後會自動同步至 Firestore，各裝置通用。",
+          "Class sizes are not set yet. Once entered, they sync to Firestore automatically for all devices."));
+      }
+      refreshAfterSizes();
+    }).catch(function(){
+      sizesLoading = false;
+      setSizesSync(L("未能從 Firestore 載入每班人數。請確認已在 Firebase 發佈最新規則（teacherSettings 只開放予老師帳戶讀寫），然後按「重新整理」。",
+        "Class sizes could not be loaded from Firestore. Please make sure the latest rules are published in Firebase (teacherSettings is open only to the teacher account), then press Refresh."), true);
+      refreshAfterSizes();
+    });
+  }
+  CLASSES.forEach(function(c){
+    var input = $("size-" + c);
+    if(classSizes[c]) input.value = classSizes[c];
+    input.addEventListener("input", function(){
+      var n = parseInt(input.value, 10);
+      if(n >= 1) classSizes[c] = Math.min(99, n);
+      else delete classSizes[c];
+      if(sizesLoading) sizesEditedWhileLoading = true;
+      saveClassSizes();
+      if(signedIn && loaded) render();
+      else updateClassButtons();
+    });
+    input.addEventListener("change", function(){
+      input.value = classSizes[c] || "";
+    });
+  });
+  function classSize(cls){ return classSizes[cls] || 0; }
+
+  function setStatus(text, bad){
+    var el = $("status");
+    el.textContent = text;
+    el.classList.toggle("bad", !!bad);
+  }
+
+  function loadSessions(){
+    if(!signedIn) return;
+    var d = fb();
+    if(!d){
+      setStatus(L("未能連接紀錄服務，請檢查網絡後按「重新整理」再試。",
+        "Could not connect to the records service. Please check your connection and press Refresh to try again."), true);
+      return;
+    }
+    setStatus(L("正在載入紀錄……", "Loading records…"));
+    d.collection("sessions").orderBy("playedAt", "desc").limit(LIMIT).get()
+    .then(function(qs){
+      sessions = [];
+      qs.forEach(function(doc){
+        var r = doc.data();
+        if(!/^5[A-D][0-9]{2}$/.test(String(r.code || ""))) return;
+        sessions.push({
+          code: String(r.code || ""),
+          playedAt: r.playedAt && r.playedAt.toDate ? r.playedAt.toDate() : null,
+          score: Number(r.score) || 0,
+          accuracy: Number(r.accuracy) || 0,
+          combo: Number(r.combo) || 0,
+          time: Number(r.time) || 0,
+          stars: Number(r.stars) || 0,
+          character: String(r.character || ""),
+          stageReached: Number(r.stageReached) || 0,
+          gender: String(r.gender || ""),
+          won: r.won === true
+        });
+      });
+      truncated = sessions.length >= LIMIT;
+      loaded = true;
+      buildClassFilter();
+      render();
+    }).catch(function(){
+      setStatus(L("未能讀取遊玩紀錄。請確認已登入老師帳戶，並已在 Firebase 發佈最新規則（sessions 只開放予老師帳戶讀取），然後按「重新整理」再試。",
+        "Play records could not be read. Please make sure you are signed in as the teacher and the latest rules are published in Firebase (sessions is readable only by the teacher account), then press Refresh to try again."), true);
+    });
+  }
+
+  /* ---------- helpers ---------- */
+  function esc(t){
+    return String(t == null ? "" : t).replace(/[&<>\"']/g, function(ch){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+    });
+  }
+  function pad(n){ return ("0" + n).slice(-2); }
+  function fmtDateTime(d){
+    if(!d) return "—";
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate())
+      + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function fmtDuration(sec){
+    sec = Math.round(sec);
+    if(sec >= 3600){
+      var h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+      if(m === 60){ h++; m = 0; }
+      return L(h + " 小時" + (m ? " " + m + " 分鐘" : ""),
+               h + " h" + (m ? " " + m + " min" : ""));
+    }
+    if(sec >= 60){
+      var mm = Math.floor(sec / 60), ss = sec % 60;
+      return L(mm + " 分鐘" + (ss ? " " + ss + " 秒" : ""),
+               mm + " min" + (ss ? " " + ss + " s" : ""));
+    }
+    return L(sec + " 秒", sec + " s");
+  }
+  function fmtClock(sec){
+    sec = Math.round(sec);
+    return Math.floor(sec / 60) + ":" + pad(sec % 60);
+  }
+  function stageLabel(n){
+    return n >= 1 && n <= 6 ? L("第 " + n + " 關", "Stage " + n) : "—";
+  }
+  function characterLabel(k, gender){
+    var name = (LANG === "en"
+      ? {water:"Water Ring", flame:"Flame Ring", insect:"Insect Ring",
+         thunder:"Thunder Ring", wind:"Wind Ring", rock:"Rock Ring"}
+      : {water:"水圓環", flame:"炎圓環", insect:"蟲圓環",
+         thunder:"雷圓環", wind:"風圓環", rock:"岩圓環"})[k] || k || "—";
+    var g = gender === "female" ? L("女生", "Girl ")
+          : (gender === "male" ? L("男生", "Boy ") : "");
+    return g && name !== "—" ? g + name : name;
+  }
+  function classOf(code){ return code.slice(0, 2); }
+  /* 搜尋一位學號時同樣補零：5B1 → 5B01，與遊戲記錄一致。 */
+  function normalizeQuery(raw){
+    var q = String(raw == null ? "" : raw).trim().toUpperCase();
+    var m = q.match(/^(5)([A-D])([1-9])$/);
+    return m ? m[1] + m[2] + "0" + m[3] : q;
+  }
+
+  /* ---------- filtering & aggregation ---------- */
+  function filteredSessions(){
+    var cls = $("filter-class").value;
+    var q = normalizeQuery($("filter-code").value);
+    return sessions.filter(function(s){
+      if(cls && classOf(s.code) !== cls) return false;
+      if(q && s.code.indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+  function aggregateMap(list){
+    var byCode = {};
+    list.forEach(function(s){
+      var a = byCode[s.code];
+      if(!a){
+        a = byCode[s.code] = {
+          code: s.code, count: 0, wins: 0, best: 0, totalTime: 0,
+          accSum: 0, last: null, first: null
+        };
+      }
+      a.count++;
+      if(s.won) a.wins++;
+      if(s.score > a.best) a.best = s.score;
+      a.totalTime += s.time;
+      a.accSum += s.accuracy;
+      if(s.playedAt && (!a.last || s.playedAt > a.last)) a.last = s.playedAt;
+      if(s.playedAt && (!a.first || s.playedAt < a.first)) a.first = s.playedAt;
+    });
+    Object.keys(byCode).forEach(function(k){
+      var a = byCode[k];
+      a.avgAcc = a.count ? a.accSum / a.count : 0;
+      a.played = true;
+    });
+    return byCode;
+  }
+  function aggregate(list){
+    var byCode = aggregateMap(list);
+    var rows = Object.keys(byCode).map(function(k){ return byCode[k]; });
+    var sort = $("sort-by").value;
+    rows.sort(function(x, y){
+      if(sort === "score") return y.best - x.best || x.code.localeCompare(y.code);
+      if(sort === "count") return y.count - x.count || x.code.localeCompare(y.code);
+      if(sort === "time") return y.totalTime - x.totalTime || x.code.localeCompare(y.code);
+      if(sort === "last") return (y.last || 0) - (x.last || 0) || x.code.localeCompare(y.code);
+      return x.code.localeCompare(y.code);
+    });
+    return rows;
+  }
+
+  /* Full-class roster for one class: every student number from 01 to
+     the class size the teacher set, marked 已玩 (with play count,
+     best score and most recent time) or 未玩. Played codes outside
+     01..size (mistyped number, or size set too small) are kept as
+     "extra" rows so nobody who played is hidden. Returns null when
+     no class is chosen or its size has not been set yet. */
+  function buildRoster(cls){
+    var size = classSize(cls);
+    if(!cls || !size) return null;
+    var byCode = aggregateMap(sessions.filter(function(s){
+      return classOf(s.code) === cls;
+    }));
+    var rows = [], notPlayed = [], playedCount = 0;
+    for(var i = 1; i <= size; i++){
+      var code = cls + pad(i);
+      var a = byCode[code];
+      if(a){ rows.push(a); playedCount++; }
+      else{
+        rows.push({code: code, played: false, count: 0, wins: 0, best: 0,
+                   totalTime: 0, avgAcc: 0, last: null, first: null});
+        notPlayed.push(code);
+      }
+    }
+    var extra = Object.keys(byCode).filter(function(code){
+      var num = parseInt(code.slice(2), 10);
+      return !(num >= 1 && num <= size);
+    }).sort().map(function(code){ return byCode[code]; });
+    return {cls: cls, size: size, rows: rows, extra: extra,
+            playedCount: playedCount, notPlayed: notPlayed};
+  }
+
+  function buildClassFilter(){
+    var sel = $("filter-class"), current = sel.value;
+    /* A、B、C、D 四班永遠可選，即使該班暫時未有學生玩過，
+       老師也可以只看該班，確認玩過人數為 0。 */
+    var seen = {"5A":true, "5B":true, "5C":true, "5D":true};
+    sessions.forEach(function(s){ seen[classOf(s.code)] = true; });
+    var classes = Object.keys(seen).sort();
+    sel.innerHTML = '<option value="">' + L("全部班別", "All classes") + '</option>'
+      + classes.map(function(c){
+        return '<option value="' + esc(c) + '">' + esc(className(c)) + '</option>';
+      }).join("");
+    if(classes.indexOf(current) !== -1) sel.value = current;
+  }
+
+  /* 每班玩過人數（不重複計算同一學生），顯示在班別按鈕上；
+     按鈕與上方班別下拉選單同步。 */
+  function updateClassButtons(){
+    var byClass = {}, all = {};
+    sessions.forEach(function(s){
+      all[s.code] = true;
+      (byClass[classOf(s.code)] = byClass[classOf(s.code)] || {})[s.code] = true;
+    });
+    var current = $("filter-class").value;
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".class-filter button[data-class]"),
+      function(btn){
+        var cls = btn.getAttribute("data-class");
+        btn.setAttribute("aria-pressed", cls === current ? "true" : "false");
+        var el = $("cf-count-" + (cls || "all"));
+        if(el){
+          if(cls && classSize(cls)){
+            var roster = buildRoster(cls);
+            el.textContent = L("· 已玩 " + roster.playedCount + "/" + roster.size + " 人",
+              "· played " + roster.playedCount + "/" + roster.size);
+          } else if(!cls && CLASSES.every(function(c){ return classSize(c); })){
+            var total = CLASSES.reduce(function(sum, c){ return sum + classSize(c); }, 0);
+            var playedAll = CLASSES.reduce(function(sum, c){
+              return sum + buildRoster(c).playedCount;
+            }, 0);
+            el.textContent = L("· 已玩 " + playedAll + "/" + total + " 人",
+              "· played " + playedAll + "/" + total);
+          } else {
+            var n = cls ? Object.keys(byClass[cls] || {}).length
+                        : Object.keys(all).length;
+            el.textContent = L("· " + n + " 人玩過",
+              "· " + n + (n === 1 ? " student played" : " students played"));
+          }
+        }
+      });
+  }
+
+  /* ---------- rendering ---------- */
+  function render(){
+    var cls = $("filter-class").value;
+    var q = normalizeQuery($("filter-code").value);
+    var list = filteredSessions();
+    /* 全班名單模式：已選某一班並已設定該班人數時，列出全班學號，
+       統計亦以全班計算（搜尋編號只篩選名單顯示，不影響統計）。 */
+    var roster = buildRoster(cls);
+    var rows;
+    if(roster){
+      rows = roster.rows.concat(roster.extra).filter(function(a){
+        return !q || a.code.indexOf(q) !== -1;
+      });
+      var sort = $("sort-by").value;
+      if(sort !== "code"){
+        rows.sort(function(x, y){
+          if(x.played !== y.played) return x.played ? -1 : 1;
+          if(!x.played) return x.code.localeCompare(y.code);
+          if(sort === "score") return y.best - x.best || x.code.localeCompare(y.code);
+          if(sort === "count") return y.count - x.count || x.code.localeCompare(y.code);
+          if(sort === "time") return y.totalTime - x.totalTime || x.code.localeCompare(y.code);
+          if(sort === "last") return (y.last || 0) - (x.last || 0) || x.code.localeCompare(y.code);
+          return x.code.localeCompare(y.code);
+        });
+      }
+    } else {
+      rows = aggregate(list);
+    }
+
+    var statList = roster
+      ? sessions.filter(function(x){ return classOf(x.code) === cls; })
+      : list;
+    var totalTime = 0, wins = 0;
+    statList.forEach(function(x){ totalTime += x.time; if(x.won) wins++; });
+    $("stat-students").textContent = roster ? roster.playedCount : rows.length;
+    $("stat-notplayed").textContent = roster ? roster.notPlayed.length : "—";
+    $("stat-notplayed-wrap").classList.toggle("hidden", !roster);
+    $("stats").classList.toggle("has-roster", !!roster);
+    $("stat-plays").textContent = statList.length;
+    $("stat-time").textContent = fmtDuration(totalTime);
+    $("stat-wins").textContent = wins;
+
+    /* 只看某一班時，統計標籤寫明該班，名單亦只顯示該班學生。 */
+    $("stat-students-label").textContent = roster
+      ? L(cls + " 班已玩人數（全班 " + roster.size + " 人）",
+          className(cls) + " played (class of " + roster.size + ")")
+      : (cls ? L(cls + " 班玩過人數", className(cls) + " students played")
+             : L("學生人數", "Students"));
+    $("stat-notplayed-label").textContent = cls
+      ? L(cls + " 班未玩人數", className(cls) + " not played")
+      : L("未玩人數", "Not played");
+    $("stat-plays-label").textContent = cls
+      ? L(cls + " 班總遊玩次數", className(cls) + " total plays")
+      : L("遊玩總次數", "Total plays");
+    $("stat-time-label").textContent = cls
+      ? L(cls + " 班總遊玩時數", className(cls) + " total playing time")
+      : L("總遊玩時數", "Total playing time");
+    $("stat-wins-label").textContent = cls
+      ? L(cls + " 班通關總次數", className(cls) + " total clears")
+      : L("通關總次數", "Total clears");
+    $("tab-overview").textContent = roster
+      ? L("全班名單", "Class Roster") : L("學生總覽", "Student Overview");
+    $("btn-export-overview").textContent =
+      (roster || (!cls && CLASSES.some(function(c){ return classSize(c); })))
+        ? L("匯出全班名單（Excel）", "Export Class Roster (Excel)")
+        : L("匯出學生總覽（Excel）", "Export Student Overview (Excel)");
+    updateClassButtons();
+
+    if(roster){
+      setStatus(LANG === "en"
+        ? "Showing: " + className(cls) + " roster (student numbers 01 to " + pad(roster.size)
+          + "), " + roster.playedCount + " played, " + roster.notPlayed.length + " not played."
+          + (q ? " The list only shows codes containing “" + q + "”; statistics still cover the whole class." : "")
+          + (roster.extra.length
+              ? " Another " + roster.extra.length + " played code(s) fall outside the set class size ("
+                + roster.extra.map(function(a){ return a.code; }).join(", ")
+                + "); please check the class size setting or the codes students entered."
+              : "")
+          + (truncated ? " (Only the latest " + LIMIT + " records are loaded.)" : "")
+        : "目前顯示：" + cls + " 班全班名單（學號 01 至 " + pad(roster.size)
+          + "），已玩 " + roster.playedCount + " 人，未玩 " + roster.notPlayed.length + " 人。"
+          + (q ? "名單只顯示編號包含「" + q + "」的學生，統計仍以全班計算。" : "")
+          + (roster.extra.length
+              ? "另有 " + roster.extra.length + " 個已玩編號超出設定人數（"
+                + roster.extra.map(function(a){ return a.code; }).join("、")
+                + "），請檢查人數設定或學生輸入的編號。"
+              : "")
+          + (truncated ? "（只載入最近 " + LIMIT + " 條紀錄。）" : ""));
+    } else if(sessions.length === 0){
+      setStatus(cls
+        ? L(cls + " 班暫時未有學生玩過，玩過人數為 0。學生以班別學號完成一局遊戲後，紀錄便會出現在這裏。",
+            "No " + className(cls) + " student has played yet (0 played). Records will appear here once students finish a game with their class and student number.")
+        : L("暫時未有遊玩紀錄。學生以班別學號完成一局遊戲後，紀錄便會出現在這裏。",
+            "No play records yet. Records will appear here once students finish a game with their class and student number."));
+    } else {
+      var scope = LANG === "en"
+        ? (cls ? className(cls) : "All classes") + (q ? ", codes containing “" + q + "”" : "")
+        : (cls ? cls + " 班" : "全部班別") + (q ? "，編號包含「" + q + "」" : "");
+      setStatus(LANG === "en"
+        ? "Showing: " + scope + " — " + rows.length
+          + (rows.length === 1 ? " student has" : " students have") + " played, "
+          + list.length + (list.length === 1 ? " play record." : " play records.")
+          + (truncated ? " (Only the latest " + LIMIT + " records are loaded.)" : "")
+        : "目前顯示：" + scope + "，共 " + rows.length + " 位學生玩過、"
+          + list.length + " 次遊玩紀錄。"
+          + (truncated ? "（只載入最近 " + LIMIT + " 條紀錄。）" : ""));
+    }
+
+    /* 全班名單摘要：已玩／未玩人數與未玩學號一覽；
+       未設定人數時提示先輸入人數。 */
+    if(roster){
+      $("roster-summary").innerHTML = '<div class="roster-box"><p>'
+        + (LANG === "en"
+            ? esc(className(cls)) + " has " + roster.size + " students: "
+              + '<span class="played-n">' + roster.playedCount + " played</span>, "
+              + '<span class="notplayed-n">' + roster.notPlayed.length + " not played</span>. "
+              + (roster.notPlayed.length
+                  ? "Student numbers that have not played yet:"
+                  : "Every student in the class has played.")
+            : esc(cls) + " 班全班 " + roster.size + " 人："
+              + '<span class="played-n">已玩 ' + roster.playedCount + " 人</span>，"
+              + '<span class="notplayed-n">未玩 ' + roster.notPlayed.length + " 人</span>。"
+              + (roster.notPlayed.length ? "尚未遊玩的學號如下：" : "全班學生都已遊玩。"))
+        + "</p>"
+        + (roster.notPlayed.length
+            ? '<div class="unplayed-chips">'
+              + roster.notPlayed.map(function(code){
+                  return "<span>" + esc(code) + "</span>";
+                }).join("")
+              + "</div>"
+            : "")
+        + "</div>";
+    } else if(cls && CLASSES.indexOf(cls) !== -1){
+      $("roster-summary").innerHTML = '<div class="roster-box"><p>'
+        + L("尚未設定 " + esc(cls) + " 班人數。請在上方「每班人數」輸入該班人數，"
+              + "便可列出全班學號，查看誰已玩、誰未玩。",
+            "The size of " + esc(className(cls)) + " is not set yet. Enter it under Class Sizes above "
+              + "to list every student number and see who has played and who has not.")
+        + "</p></div>";
+    } else {
+      $("roster-summary").innerHTML = "";
+    }
+
+    /* overview / full-class roster table */
+    if(rows.length === 0){
+      $("view-overview").innerHTML = '<div class="empty">'
+        + (cls && !q && !roster
+            ? L(esc(cls) + " 班暫時未有學生玩過。",
+                "No " + esc(className(cls)) + " student has played yet.")
+            : L("沒有符合篩選條件的學生紀錄。",
+                "No student records match the current filters."))
+        + "</div>";
+    } else {
+      var html = '<table><thead><tr>'
+        + '<th>' + L("學生編號", "Student Code") + '</th><th>' + L("班別", "Class") + '</th>'
+        + (roster ? '<th>' + L("狀態", "Status") + '</th>' : '')
+        + '<th class="num">' + L("遊玩次數", "Plays") + '</th>'
+        + '<th class="num">' + L("通關次數", "Clears") + '</th><th>' + L("最近遊玩", "Last Played") + '</th>'
+        + '<th class="num">' + L("最高分", "Best Score") + '</th>'
+        + '<th class="num">' + L("總時數", "Total Time") + '</th>'
+        + '<th class="num">' + L("平均準確率", "Avg. Accuracy") + '</th>'
+        + '</tr></thead><tbody>';
+      rows.forEach(function(a){
+        var extraRow = roster && roster.extra.indexOf(a) !== -1;
+        html += '<tr' + (a.played ? '' : ' class="notplayed-row"') + '>'
+          + '<td class="code" data-label="' + L("學生編號", "Student Code") + '">'
+          + (a.played
+              ? '<button type="button" data-code="' + esc(a.code) + '" title="'
+                + L("查看此學生的逐次紀錄", "View this student's session records") + '">'
+                + esc(a.code) + '</button>'
+              : esc(a.code))
+          + '</td>'
+          + '<td data-label="' + L("班別", "Class") + '">' + esc(classOf(a.code)) + '</td>'
+          + (roster
+              ? '<td data-label="' + L("狀態", "Status") + '"><span class="tag '
+                + (a.played ? "played" : "notplayed") + '">'
+                + (a.played
+                    ? (extraRow ? L("已玩（超出人數）", "Played (outside class size)")
+                                : L("已玩", "Played"))
+                    : L("未玩", "Not played"))
+                + '</span></td>'
+              : '')
+          + '<td class="num" data-label="' + L("遊玩次數", "Plays") + '">' + a.count + '</td>'
+          + '<td class="num" data-label="' + L("通關次數", "Clears") + '">' + (a.played ? a.wins : "—") + '</td>'
+          + '<td data-label="' + L("最近遊玩", "Last Played") + '">' + (a.played ? fmtDateTime(a.last) : "—") + '</td>'
+          + '<td class="num" data-label="' + L("最高分", "Best Score") + '">' + (a.played ? a.best : "—") + '</td>'
+          + '<td class="num" data-label="' + L("總時數", "Total Time") + '">' + (a.played ? fmtDuration(a.totalTime) : "—") + '</td>'
+          + '<td class="num" data-label="' + L("平均準確率", "Avg. Accuracy") + '">' + (a.played ? Math.round(a.avgAcc) + '%' : "—") + '</td>'
+          + '</tr>';
+      });
+      $("view-overview").innerHTML = html + '</tbody></table>';
+      Array.prototype.forEach.call(
+        $("view-overview").querySelectorAll("button[data-code]"),
+        function(btn){
+          btn.addEventListener("click", function(){
+            $("filter-code").value = btn.getAttribute("data-code");
+            showTab("sessions");
+            render();
+          });
+        });
+    }
+
+    /* per-session table (newest first) */
+    if(list.length === 0){
+      $("view-sessions").innerHTML = '<div class="empty">'
+        + (cls && !q
+            ? L(esc(cls) + " 班暫時未有逐次遊玩紀錄。",
+                "No session records for " + esc(className(cls)) + " yet.")
+            : L("沒有符合篩選條件的逐次紀錄。",
+                "No session records match the current filters."))
+        + "</div>";
+    } else {
+      var h = '<table><thead><tr>'
+        + '<th>' + L("日期時間", "Date & Time") + '</th><th>' + L("學生編號", "Student Code") + '</th>'
+        + '<th>' + L("班別", "Class") + '</th><th class="num">' + L("分數", "Score") + '</th>'
+        + '<th class="num">' + L("準確率", "Accuracy") + '</th>'
+        + '<th class="num">' + L("最高連擊", "Best Combo") + '</th>'
+        + '<th class="num">' + L("用時", "Time") + '</th>'
+        + '<th class="num">' + L("星數", "Stars") + '</th><th>' + L("到達關卡", "Stage Reached") + '</th>'
+        + '<th>' + L("角色", "Character") + '</th><th>' + L("結果", "Result") + '</th>'
+        + '</tr></thead><tbody>';
+      list.forEach(function(s){
+        h += '<tr>'
+          + '<td data-label="' + L("日期時間", "Date & Time") + '">' + fmtDateTime(s.playedAt) + '</td>'
+          + '<td class="code" data-label="' + L("學生編號", "Student Code") + '">' + esc(s.code) + '</td>'
+          + '<td data-label="' + L("班別", "Class") + '">' + esc(classOf(s.code)) + '</td>'
+          + '<td class="num" data-label="' + L("分數", "Score") + '">' + s.score + '</td>'
+          + '<td class="num" data-label="' + L("準確率", "Accuracy") + '">' + s.accuracy + '%</td>'
+          + '<td class="num" data-label="' + L("最高連擊", "Best Combo") + '">×' + s.combo + '</td>'
+          + '<td class="num" data-label="' + L("用時", "Time") + '">' + fmtClock(s.time) + '</td>'
+          + '<td class="num" data-label="' + L("星數", "Stars") + '">' + (s.stars ? "★".repeat(s.stars) : "—") + '</td>'
+          + '<td data-label="' + L("到達關卡", "Stage Reached") + '">' + esc(stageLabel(s.stageReached)) + '</td>'
+          + '<td data-label="' + L("角色", "Character") + '">' + esc(characterLabel(s.character, s.gender)) + '</td>'
+          + '<td data-label="' + L("結果", "Result") + '"><span class="tag ' + (s.won ? "win" : "lose") + '">'
+          + (s.won ? L("通關", "Cleared") : L("未通關", "Not cleared")) + '</span></td>'
+          + '</tr>';
+      });
+      $("view-sessions").innerHTML = h + '</tbody></table>';
+    }
+
+    renderTracker();
+  }
+
+  function showTab(which){
+    $("tab-overview").setAttribute("aria-pressed", which === "overview" ? "true" : "false");
+    $("tab-sessions").setAttribute("aria-pressed", which === "sessions" ? "true" : "false");
+    $("view-overview").classList.toggle("hidden", which !== "overview");
+    $("view-sessions").classList.toggle("hidden", which !== "sessions");
+  }
+  $("tab-overview").addEventListener("click", function(){ showTab("overview"); });
+  $("tab-sessions").addEventListener("click", function(){ showTab("sessions"); });
+  $("filter-class").addEventListener("change", render);
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".class-filter button[data-class]"),
+    function(btn){
+      btn.addEventListener("click", function(){
+        $("filter-class").value = btn.getAttribute("data-class");
+        render();
+      });
+    });
+  $("filter-code").addEventListener("input", render);
+  $("sort-by").addEventListener("change", render);
+  $("btn-refresh").addEventListener("click", function(){
+    loadSessions();
+    loadClassSizes();
+  });
+
+  /* ---------- class progress tracker ----------
+     Compares 5A–5D from the same session records as the roster:
+     distinct students who played each day, the average score per
+     game each day, and lagging flags. Participation uses the synced
+     class sizes; a class without a size set shows its played count
+     only and cannot be flagged for participation. Always covers all
+     four classes, whatever the filter above says. */
+  var trackerRange = 7;          /* days shown; 0 = all records */
+  var trackerHidden = {};        /* class -> true when toggled off */
+  function startOfDay(d){
+    var x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    return x;
+  }
+  function dayKey(d){
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function trackerDays(){
+    var today = startOfDay(new Date());
+    var start;
+    if(trackerRange > 0){
+      start = new Date(today);
+      start.setDate(start.getDate() - (trackerRange - 1));
+    } else {
+      var earliest = null;
+      sessions.forEach(function(s){
+        if(s.playedAt && (!earliest || s.playedAt < earliest)) earliest = s.playedAt;
+      });
+      start = earliest ? startOfDay(earliest) : today;
+      var cap = new Date(today);          /* keep the chart readable */
+      cap.setDate(cap.getDate() - 89);
+      if(start < cap) start = cap;
+    }
+    var days = [], cur = new Date(start);
+    while(cur <= today){
+      days.push(new Date(cur));
+      cur.setDate(cur.getDate() + 1);
+    }
+    return days;
+  }
+  function trackerData(days){
+    var idx = {};
+    days.forEach(function(d, i){ idx[dayKey(d)] = i; });
+    var per = {};
+    CLASSES.forEach(function(c){
+      per[c] = {
+        cls: c, size: classSize(c), plays: 0, scoreSum: 0, wins: 0,
+        playedAll: {}, recent7: {},
+        daily: days.map(function(){
+          return {students: {}, plays: 0, scoreSum: 0};
+        })
+      };
+    });
+    var cutoff7 = startOfDay(new Date());
+    cutoff7.setDate(cutoff7.getDate() - 6);
+    sessions.forEach(function(s){
+      var p = per[classOf(s.code)];
+      if(!p) return;
+      p.playedAll[s.code] = true;
+      if(s.playedAt && s.playedAt >= cutoff7) p.recent7[s.code] = true;
+      if(!s.playedAt) return;
+      var i = idx[dayKey(s.playedAt)];
+      if(i == null) return;
+      var d = p.daily[i];
+      d.students[s.code] = true;
+      d.plays++;
+      d.scoreSum += s.score;
+      p.plays++;
+      p.scoreSum += s.score;
+      if(s.won) p.wins++;
+    });
+    CLASSES.forEach(function(c){
+      var p = per[c];
+      p.playedCount = Object.keys(p.playedAll).length;
+      /* Participation counts roster numbers only, matching the
+         full-class roster below; codes outside the set size are
+         left out of the rate. */
+      p.playedInClass = p.size ? buildRoster(c).playedCount : p.playedCount;
+      p.rate = p.size ? p.playedInClass / p.size : null;
+      p.recent7Count = Object.keys(p.recent7).length;
+      p.avgScore = p.plays ? p.scoreSum / p.plays : null;
+      p.winRate = p.plays ? p.wins / p.plays : null;
+    });
+    return per;
+  }
+  function niceCeil(v){
+    if(v <= 0) return 1;
+    var pow = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
+    var n = v / pow;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * pow;
+  }
+  /* One hand-drawn SVG line chart. metric "students" counts distinct
+     students per day (0 on quiet days); metric "score" is the mean
+     score per game, with a gap on days the class did not play. */
+  function trackerChart(days, per, metric){
+    var W = 720, H = 250, ml = 48, mr = 16, mt = 16, mb = 36;
+    var iw = W - ml - mr, ih = H - mt - mb;
+    var series = CLASSES.filter(function(c){ return !trackerHidden[c]; })
+      .map(function(c){
+        return {cls: c, points: per[c].daily.map(function(d){
+          if(metric === "students") return Object.keys(d.students).length;
+          return d.plays ? d.scoreSum / d.plays : null;
+        })};
+      });
+    var rawMax = 0;
+    series.forEach(function(s){
+      s.points.forEach(function(v){ if(v != null && v > rawMax) rawMax = v; });
+    });
+    var step = metric === "students"
+      ? Math.max(1, Math.ceil(rawMax / 4))
+      : niceCeil(Math.max(rawMax, 1) / 4);
+    var maxV = step * 4;
+    function X(i){
+      return days.length === 1 ? ml + iw / 2
+                               : ml + iw * i / (days.length - 1);
+    }
+    function Y(v){ return mt + ih * (1 - v / maxV); }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="'
+      + esc(metric === "students"
+          ? L("每日玩過人數趨勢圖", "Daily students played trend chart")
+          : L("平均分走勢圖", "Average score trend chart")) + '">';
+    for(var g = 0; g <= 4; g++){
+      var gv = step * g, gy = Y(gv);
+      svg += '<line class="grid" x1="' + ml + '" y1="' + gy + '" x2="'
+        + (W - mr) + '" y2="' + gy + '"/>'
+        + '<text x="' + (ml - 8) + '" y="' + (gy + 4) + '" text-anchor="end">'
+        + Math.round(gv) + '</text>';
+    }
+    svg += '<line class="axis" x1="' + ml + '" y1="' + (mt + ih)
+      + '" x2="' + (W - mr) + '" y2="' + (mt + ih) + '"/>';
+    var labelStep = Math.max(1, Math.ceil(days.length / 8));
+    days.forEach(function(d, i){
+      if(i % labelStep !== 0 && i !== days.length - 1) return;
+      svg += '<text x="' + X(i) + '" y="' + (H - 12) + '" text-anchor="middle">'
+        + (d.getMonth() + 1) + "/" + d.getDate() + '</text>';
+    });
+    series.forEach(function(s){
+      var run = [];
+      function flush(){
+        if(run.length > 1)
+          svg += '<polyline class="cls-' + s.cls + '" points="'
+            + run.join(" ") + '"/>';
+        run = [];
+      }
+      s.points.forEach(function(v, i){
+        if(v == null){ flush(); return; }
+        run.push(X(i).toFixed(1) + "," + Y(v).toFixed(1));
+      });
+      flush();
+      s.points.forEach(function(v, i){
+        if(v == null) return;
+        var d = days[i];
+        var when = LANG === "en"
+          ? (d.getMonth() + 1) + "/" + d.getDate()
+          : (d.getMonth() + 1) + "月" + d.getDate() + "日";
+        var what = metric === "students"
+          ? L(v + " 人玩過", v + (v === 1 ? " student played" : " students played"))
+          : L("平均分 " + Math.round(v), "average score " + Math.round(v));
+        svg += '<circle class="cls-' + s.cls + '" cx="' + X(i).toFixed(1)
+          + '" cy="' + Y(v).toFixed(1) + '" r="3.6"><title>'
+          + esc(className(s.cls) + " · " + when + " · " + what)
+          + '</title></circle>';
+      });
+    });
+    return svg + '</svg>';
+  }
+  function renderTracker(){
+    var box = $("tracker-body");
+    if(!box) return;
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-range]"), function(btn){
+        btn.setAttribute("aria-pressed",
+          Number(btn.getAttribute("data-range")) === trackerRange
+            ? "true" : "false");
+      });
+    var days = trackerDays();
+    var per = trackerData(days);
+
+    /* Lagging flags: participation at least 10 percentage points
+       below the four-class average, average score (3+ games) more
+       than a tenth below the overall average, or nobody played in
+       the last 7 days while another class did. */
+    var rates = CLASSES.filter(function(c){ return per[c].rate != null; })
+      .map(function(c){ return per[c].rate; });
+    var avgRate = rates.length
+      ? rates.reduce(function(a, b){ return a + b; }, 0) / rates.length : null;
+    var totPlays = 0, totScore = 0;
+    CLASSES.forEach(function(c){
+      totPlays += per[c].plays;
+      totScore += per[c].scoreSum;
+    });
+    var overallAvg = totPlays ? totScore / totPlays : null;
+    var anyRecent = CLASSES.some(function(c){ return per[c].recent7Count > 0; });
+    CLASSES.forEach(function(c){
+      var p = per[c], flags = [];
+      if(p.playedCount === 0 && sessions.length)
+        flags.push(L("尚未有學生玩過", "No student has played yet"));
+      if(p.rate != null && rates.length >= 2 && p.rate <= avgRate - 0.10)
+        flags.push(L("參與率落後", "Participation lagging"));
+      if(p.avgScore != null && p.plays >= 3 && overallAvg > 0
+         && p.avgScore < overallAvg * 0.9)
+        flags.push(L("平均分落後", "Average score lagging"));
+      if(anyRecent && p.recent7Count === 0 && p.playedCount > 0)
+        flags.push(L("近 7 日無人玩", "No plays in the last 7 days"));
+      p.flags = flags;
+    });
+    var lagging = CLASSES.filter(function(c){ return per[c].flags.length; });
+    var sizesMissing = CLASSES.filter(function(c){ return !per[c].size; });
+
+    var html = '<div class="tracker-legend" role="group" aria-label="'
+      + L("顯示或隱藏班別", "Show or hide a class") + '">'
+      + CLASSES.map(function(c){
+          return '<button type="button" class="cls-' + c + '" data-tclass="' + c
+            + '" aria-pressed="' + (trackerHidden[c] ? "false" : "true") + '">'
+            + '<span class="dot"></span>' + esc(className(c)) + '</button>';
+        }).join("")
+      + '</div>';
+
+    if(!sessions.length){
+      html += '<div class="empty">'
+        + L("暫時未有遊玩紀錄，未能顯示班別進度。學生完成一局遊戲後，趨勢圖便會出現在這裏。",
+            "No play records yet, so class progress cannot be shown. Trend charts will appear here once students finish a game.")
+        + '</div>';
+      box.innerHTML = html;
+      bindTrackerLegend();
+      return;
+    }
+
+    html += '<div class="tracker-callout">'
+      + (lagging.length
+          ? '<span class="warn">' + L("需要留意：", "Needs attention: ") + '</span>'
+            + lagging.map(function(c){
+                return esc(className(c)) + L("（", " (")
+                  + per[c].flags.map(esc).join(L("、", ", ")) + L("）", ")");
+              }).join(L("；", "; ")) + L("。", ".")
+          : '<span class="fine">' + L("四班進度接近，", "The four classes are progressing similarly; ")
+            + '</span>' + L("未有明顯落後的班別。", "no class is clearly lagging."))
+      + (sizesMissing.length
+          ? " " + L(sizesMissing.map(function(c){ return c; }).join("、")
+                + " 班尚未設定人數，未能計算參與率，請在上方「每班人數」輸入。",
+              "Class size is not set for "
+                + sizesMissing.join(", ")
+                + ", so participation cannot be calculated for "
+                + (sizesMissing.length === 1 ? "that class" : "those classes")
+                + "; enter it in Class Sizes above.")
+          : "")
+      + (totPlays === 0
+          ? " " + L("所選時段內未有遊玩紀錄，圖表只顯示累計參與情況。",
+              "There are no play records in the selected period; the charts show cumulative participation only.")
+          : "")
+      + '</div>';
+
+    html += '<div class="tracker-chart"><h3>'
+      + L("每日玩過人數", "Students Played Each Day") + '</h3><p>'
+      + L("同一學生同一日玩多次只計一人；點按上方班別可顯示或隱藏該班線條。",
+          "A student who plays several times in one day counts once; tap a class above to show or hide its line.")
+      + '</p>' + trackerChart(days, per, "students") + '</div>';
+
+    html += '<div class="tracker-chart"><h3>'
+      + L("平均分走勢", "Average Score Trend") + '</h3><p>'
+      + L("每班當日每局的平均分；該班當日無人遊玩時不連線。",
+          "Each class's mean score per game that day; the line breaks on days the class did not play.")
+      + '</p>' + trackerChart(days, per, "score") + '</div>';
+
+    var cols = LANG === "en"
+      ? ["Class", "Played (cumulative)", "Participation", "Games (period)",
+         "Average Score", "Clear Rate", "Played in Last 7 Days", "Flag"]
+      : ["班別", "已玩（累計）", "參與率", "局數（所選時段）",
+         "平均分", "通關率", "近 7 日玩過", "標示"];
+    html += '<table class="tracker-table"><thead><tr>'
+      + cols.map(function(t, i){
+          return '<th' + (i >= 1 && i <= 6 ? ' class="num"' : '') + '>'
+            + esc(t) + '</th>';
+        }).join("")
+      + '</tr></thead><tbody>'
+      + CLASSES.map(function(c){
+          var p = per[c];
+          function cell(i, v){
+            return '<td' + (i >= 1 && i <= 6 ? ' class="num"' : '')
+              + ' data-label="' + esc(cols[i]) + '">' + v + '</td>';
+          }
+          return '<tr' + (p.flags.length ? ' class="tracker-lag"' : '') + '>'
+            + cell(0, '<strong>' + esc(className(c)) + '</strong>')
+            + cell(1, p.size ? p.playedInClass + " / " + p.size
+                             : L(p.playedCount + " 人", p.playedCount + " students"))
+            + cell(2, p.rate != null ? Math.round(p.rate * 100) + "%" : "—")
+            + cell(3, p.plays)
+            + cell(4, p.avgScore != null ? Math.round(p.avgScore) : "—")
+            + cell(5, p.winRate != null ? Math.round(p.winRate * 100) + "%" : "—")
+            + cell(6, L(p.recent7Count + " 人",
+                        p.recent7Count + (p.recent7Count === 1 ? " student" : " students")))
+            + cell(7, p.flags.length
+                ? p.flags.map(function(f){
+                    return '<span class="tag lag">' + esc(f) + '</span>';
+                  }).join(" ")
+                : '<span class="tag ok">' + L("進度正常", "On track") + '</span>')
+            + '</tr>';
+        }).join("")
+      + '</tbody></table>';
+
+    html += '<p class="tracker-note">'
+      + L("參與率以累計已玩人數除以設定人數計算；局數、平均分與通關率跟隨所選時段。"
+            + "落後標示的準則：參與率低於四班平均 10 個百分點或以上；平均分（至少 3 局）"
+            + "低於四班平均一成或以上；或近 7 日無人遊玩而其他班有人遊玩。"
+            + "只計已完成遊戲的紀錄；力竭後重新挑戰同一關屬同一局，不會重複計算。",
+          "Participation is cumulative students played divided by the set class size; "
+            + "games, average score and clear rate follow the selected period. "
+            + "A class is flagged when its participation is at least 10 percentage points "
+            + "below the four-class average, its average score (at least 3 games) is more "
+            + "than a tenth below the overall average, or nobody in the class played in "
+            + "the last 7 days while another class did. "
+            + "Only finished games count; retrying a stage after falling is the same game and is not counted twice.")
+      + '</p>';
+
+    box.innerHTML = html;
+    bindTrackerLegend();
+  }
+  function bindTrackerLegend(){
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-tclass]"), function(btn){
+        btn.addEventListener("click", function(){
+          var c = btn.getAttribute("data-tclass");
+          trackerHidden[c] = !trackerHidden[c];
+          renderTracker();
+        });
+      });
+  }
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-range]"), function(btn){
+      btn.addEventListener("click", function(){
+        trackerRange = Number(btn.getAttribute("data-range"));
+        if(signedIn && loaded) renderTracker();
+      });
+    });
+
+  /* ---------- CSV export (UTF-8 with BOM so Excel shows Chinese) ---------- */
+  function csvCell(v){
+    var t = String(v == null ? "" : v);
+    return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  }
+  function downloadCsv(filename, rows){
+    var text = "\uFEFF" + rows.map(function(r){
+      return r.map(csvCell).join(",");
+    }).join("\r\n") + "\r\n";
+    var blob = new Blob([text], {type: "text/csv;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+  function todayStamp(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  /* 全班名單匯出：已設定人數的班別包括未玩學生（狀態欄標示
+     已玩／未玩），未設定人數的班別只列已玩學生。跟隨班別與
+     編號篩選；名單按班別、學號順序排列，方便逐一核對。 */
+  $("btn-export-overview").addEventListener("click", function(){
+    var cls = $("filter-class").value;
+    var q = normalizeQuery($("filter-code").value);
+    var rows = [], hasRoster = false;
+    function addRoster(c){
+      var roster = buildRoster(c);
+      if(!roster) return false;
+      hasRoster = true;
+      roster.rows.concat(roster.extra).forEach(function(a){
+        if(!q || a.code.indexOf(q) !== -1) rows.push(a);
+      });
+      return true;
+    }
+    function addPlayed(c){
+      aggregate(sessions.filter(function(x){
+        return classOf(x.code) === c && (!q || x.code.indexOf(q) !== -1);
+      })).forEach(function(a){ rows.push(a); });
+    }
+    if(cls){
+      if(!addRoster(cls)) rows = aggregate(filteredSessions());
+    } else {
+      CLASSES.forEach(function(c){ if(!addRoster(c)) addPlayed(c); });
+      var others = {};
+      sessions.forEach(function(x){
+        var c = classOf(x.code);
+        if(CLASSES.indexOf(c) === -1) others[c] = true;
+      });
+      Object.keys(others).sort().forEach(addPlayed);
+      rows.sort(function(x, y){ return x.code.localeCompare(y.code); });
+    }
+    var out = [LANG === "en"
+      ? ["Student Code","Class","Status","Plays","Clears","First Played","Last Played",
+         "Best Score","Total Time (minutes)","Total Time (seconds)","Average Accuracy (%)"]
+      : ["學生編號","班別","狀態","遊玩次數","通關次數","首次遊玩","最近遊玩",
+         "最高分","總時數（分鐘）","總時數（秒）","平均準確率（%）"]];
+    rows.forEach(function(a){
+      if(a.played){
+        out.push([a.code, classOf(a.code), L("已玩", "Played"), a.count, a.wins,
+          fmtDateTime(a.first), fmtDateTime(a.last), a.best,
+          (a.totalTime / 60).toFixed(1), a.totalTime, a.avgAcc.toFixed(1)]);
+      } else {
+        out.push([a.code, classOf(a.code), L("未玩", "Not played"), 0, "", "", "", "", "", 0, ""]);
+      }
+    });
+    downloadCsv((hasRoster ? L("全班名單_", "class-roster_")
+                           : L("學生總覽_", "student-overview_"))
+                + todayStamp() + ".csv", out);
+  });
+  $("btn-export-sessions").addEventListener("click", function(){
+    var list = filteredSessions().slice().sort(function(x, y){
+      return (x.playedAt || 0) - (y.playedAt || 0);   /* oldest first */
+    });
+    var out = [LANG === "en"
+      ? ["Date & Time","Student Code","Class","Score","Accuracy (%)","Best Combo",
+         "Time (seconds)","Time (minutes)","Stars","Stage Reached","Character","Result"]
+      : ["日期時間","學生編號","班別","分數","準確率（%）","最高連擊",
+         "用時（秒）","用時（分鐘）","星數","到達關卡","角色","結果"]];
+    list.forEach(function(s){
+      out.push([fmtDateTime(s.playedAt), s.code, classOf(s.code), s.score,
+        s.accuracy, s.combo, s.time, (s.time / 60).toFixed(1), s.stars,
+        stageLabel(s.stageReached), characterLabel(s.character, s.gender),
+        s.won ? L("通關", "Cleared") : L("未通關", "Not cleared")]);
+    });
+    downloadCsv(L("逐次紀錄_", "session-records_") + todayStamp() + ".csv", out);
+  });
+})();
+</script>
+</body>
+</html>
